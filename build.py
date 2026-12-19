@@ -122,10 +122,6 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
 <meta name="theme-color" content="#0A1A38">
 <link rel="preload" as="image" href="img/hero-team-1600.jpg?v=3" media="(min-width:901px)"><link rel="preload" as="image" href="img/hero-team-900.jpg" media="(max-width:900px)"><link rel="preload" as="font" type="font/woff2" href="fonts/Cairo-arabic.woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="theme.css">
 </head><body>
-<div class="topbar"><div class="wrap">
-  <div><span class="badge">الموقع الرسمي لبرنامج دولة التلاوة</span><span class="dot">·</span>الموسم الثاني</div>
-  <div>وزارة الأوقاف المصرية<span class="dot">·</span>الشركة المتحدة للخدمات الإعلامية</div>
-</div></div>
 <header class="site"><div class="wrap">
   <a class="brand" href="index.html">
     <span class="logo-plate"><img src="img/logo-dark.png" alt="دولة التلاوة" width="100" height="59"></span>
