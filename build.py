@@ -457,9 +457,9 @@ def s1_short(name):
 def s1_pic(o, cls="arch"):
     if o.get("photo"):
         return f'<div class="{cls}"><div><img src="img/s1/{o["n"]:02d}.jpg" alt="{html.escape(s1_short(o["name"]))}" loading="lazy"></div></div>'
-    return ('<div class="arch"><div style="display:flex;align-items:center;justify-content:center;'
-            'background:linear-gradient(160deg,#0E3B2E,#08251C);color:#C9A227;font-family:Kufi;'
-            'font-size:13px;text-align:center;line-height:1.9;height:100%">الصورة<br>قيد الإضافة</div></div>')
+    return ('<div class="arch" style="display:flex;align-items:center;justify-content:center;'
+            'background:linear-gradient(160deg,#0E3B2E,#08251C)">'
+            '<span style="color:#C9A227;font-family:Kufi;font-size:12px;text-align:center;line-height:2">الصورة<br>قيد الإضافة</span></div>')
 
 def s1_card(o):
     tag = S1_STAGE[o["stage"]]
