@@ -5,7 +5,7 @@
 قاعدة الصور: img/portraits/<رقم المتسابق في كشف الوزارة>.jpg
 لتبديل صورة ببورتريه أوضح: استبدل الملف بنفس الاسم، لا تعديل على الكود.
 """
-import os, json, html
+import os, json, html, re
 
 AR = "٠١٢٣٤٥٦٧٨٩"
 def ar(x):
@@ -120,7 +120,7 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#0A1A38">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css">
+<link rel="preload" as="image" href="img/hero-team-1600.jpg?v=3" media="(min-width:901px)"><link rel="preload" as="image" href="img/hero-team-900.jpg" media="(max-width:900px)"><link rel="preload" as="font" type="font/woff2" href="fonts/Cairo-arabic.woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="theme.css">
 </head><body>
 <div class="topbar"><div class="wrap">
   <div><span class="badge">الموقع الرسمي لبرنامج دولة التلاوة</span><span class="dot">·</span>الموسم الثاني</div>
@@ -128,7 +128,7 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
 </div></div>
 <header class="site"><div class="wrap">
   <a class="brand" href="index.html">
-    <span class="logo-plate"><img src="img/logo.png" alt="دولة التلاوة" width="100" height="59"></span>
+    <span class="logo-plate"><img src="img/logo-dark.png" alt="دولة التلاوة" width="100" height="59"></span>
     <span><strong class="brandline">الموقع الرسمي</strong><small>وزارة الأوقاف المصرية · المتحدة للخدمات الإعلامية</small></span>
   </a>
   <nav class="main">
@@ -146,7 +146,7 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
 FOOT = """
 <footer class="site"><div class="wrap">
   <div>
-    <span class="logo-plate foot"><img src="img/logo.png" alt="دولة التلاوة" width="132" height="78"></span>
+    <span class="logo-plate foot"><img src="img/logo-dark.png" alt="دولة التلاوة" width="132" height="78"></span>
     <h5>دولة التلاوة</h5>
     <p>الموقع الرسمي لبرنامج «دولة التلاوة» الذي تنتجه وزارة الأوقاف المصرية بالتعاون مع الشركة المتحدة للخدمات الإعلامية، لاكتشاف المواهب القرآنية الشابة وإحياء المدرسة المصرية في الترتيل والتجويد.</p>
   </div>
@@ -196,13 +196,13 @@ def build_index():
     tls = "".join(trow(v,t,n,"تلاوة") for v,t,n in CLIPS[:5])
     body = f"""{crumb(["الرئيسية"])}
 <section class="hero">
-  <div class="bg" style="background-image:url('img/judge.jpg')"></div><div class="veil"></div>
+  <div class="bg" style="background-image:url('img/hero-team-1600.jpg')"></div><div class="veil"></div>
   <div class="wrap">
-    <span class="chip">الموسم الثاني · ٢٠٢٦</span>
-    <h2 class="title">دولة التلاوة</h2>
-    <p class="lede">المسابقة الكبرى التي أطلقتها وزارة الأوقاف المصرية مع الشركة المتحدة للخدمات الإعلامية، لاكتشاف أصوات الترتيل والتجويد من كل محافظات مصر، وإحياء المدرسة المصرية الأصيلة في التلاوة.</p>
-    <div class="cta"><a class="btn gold" href="episodes.html">استعرض الحلقات</a><a class="btn ghost" href="contestants.html">المتسابقون</a></div>
-    <div class="stats">{s}</div>
+    <div class="hi"><img src="img/hero-icon.png" alt="" width="96" height="128"></div>
+    <h2 class="title">المتأهلون الـ 32</h2>
+    <p class="lede">تابع المتسابقين الـ 32 في مسابقة دولة التلاوة،<br>الحلقات تُعرض كل جمعة وسبت، والتلاوات كاملة على الموقع.</p>
+    <div class="cta"><a class="btn gold checkbtn" href="episodes.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 12.2l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ابدأ المشاهدة</a></div>
+    <div class="stats two"><div><b>٣٢</b><span>متسابقًا في الموسم الثاني</span></div><div><b>١١</b><span>حلقة معروضة حتى الآن</span></div></div>
   </div>
 </section>
 <div class="nextband"><div class="wrap">
@@ -460,8 +460,21 @@ SEARCH_JS = """(function(){
 """
 
 # ---------------------------------------------------------------- الكتابة
+V = "3"
+def finalize(h, path):
+    h = h.replace("<!--OGURL-->", path)
+    h = h.replace('<img src="img/logo-dark.png"', '<img fetchpriority="high" src="img/logo-dark.png"')
+    h = h.replace('<img src="img/hero-icon.png"', '<img fetchpriority="high" src="img/hero-icon.png"')
+    h = re.sub(r'<img (?![^>]*loading=)', '<img loading="lazy" decoding="async" ', h)
+    h = re.sub(r'(src|href)="((?:img|fonts)/[^"?]+)"', lambda m: '%s="%s?v=%s"' % (m.group(1), m.group(2), V), h)
+    h = re.sub(r"(url\(')((?:img)/[^'?)]+)(')", lambda m: m.group(1)+m.group(2)+'?v='+V+m.group(3), h)
+    for f in ('style.css','responsive.css','theme.css'):
+        h = h.replace('href="%s"'%f, 'href="%s?v=%s"'%(f,V))
+    h = h.replace('src="search.js"','src="search.js?v=%s"'%V)
+    return h
+
 def w(path, s):
-    open(path, "w", encoding="utf-8").write(s.replace("<!--OGURL-->", path))
+    open(path, "w", encoding="utf-8").write(finalize(s, path))
 
 w("index.html", build_index())
 w("episodes.html", build_episodes())
