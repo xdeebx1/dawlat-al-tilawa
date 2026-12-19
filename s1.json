@@ -116,8 +116,8 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt7"
  },
  {
   "n": 8,
@@ -189,8 +189,8 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt11"
  },
  {
   "n": 12,
@@ -204,8 +204,8 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt12"
  },
  {
   "n": 13,
@@ -239,8 +239,8 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt14"
  },
  {
   "n": 15,
@@ -447,8 +447,8 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt26"
  },
  {
   "n": 27,
@@ -469,8 +469,8 @@
   ],
   "final": true,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt27"
  },
  {
   "n": 28,
@@ -486,8 +486,8 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt28"
  },
  {
   "n": 29,
@@ -503,8 +503,8 @@
   ],
   "final": false,
   "gold": true,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt29"
  },
  {
   "n": 30,
@@ -518,8 +518,8 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt30"
  },
  {
   "n": 31,
@@ -532,8 +532,8 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt31"
  },
  {
   "n": 32,
@@ -546,7 +546,7 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "yt32"
  }
 ]
