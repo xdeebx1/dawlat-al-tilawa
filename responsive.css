@@ -23,6 +23,10 @@ button.chip2{border-radius:20px;padding:7px 14px}
   .wrap{padding:0 18px}
   header.site .wrap{height:auto;flex-wrap:wrap;gap:12px;padding-top:12px;padding-bottom:12px}
   .brand h1{font-size:26px}
+  .logo-plate{width:104px;height:62px}
+  .logo-plate img{width:78px}
+  .logo-plate.foot{width:132px;height:80px}
+  .logo-plate.foot img{width:104px}
   nav.main{order:3;width:100%;gap:18px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
   nav.main a{font-size:13px;white-space:nowrap;padding:8px 0}
   .searchpill{min-width:0;padding:8px 12px;font-size:11.5px}

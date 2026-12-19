@@ -86,12 +86,40 @@ def clip_slug(vid):
     return "tilawa-" + vid.replace("-","_")
 
 # ---------------------------------------------------------------- الهيكل
+SITE = "https://xdeebx1.github.io/dawlat-al-tilawa/"
+OGIMG = SITE + "img/og.png"
+OGALT = "شعار دولة التلاوة — ذهبي على أسود"
+
 def head(title, desc="الموقع الرسمي لبرنامج دولة التلاوة — وزارة الأوقاف المصرية والشركة المتحدة للخدمات الإعلامية"):
+    t = html.escape(title, quote=True)
+    ds = html.escape(desc, quote=True)
     return f"""<!doctype html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(desc)}">
+<title>{t}</title>
+<meta name="description" content="{ds}">
+<link rel="canonical" href="{SITE}<!--OGURL-->">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دولة التلاوة">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{ds}">
+<meta property="og:url" content="{SITE}<!--OGURL-->">
+<meta property="og:image" content="{OGIMG}">
+<meta property="og:image:secure_url" content="{OGIMG}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{OGALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{ds}">
+<meta name="twitter:image" content="{OGIMG}">
+<meta name="twitter:image:alt" content="{OGALT}">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1A38">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css">
 </head><body>
 <div class="topbar"><div class="wrap">
@@ -100,7 +128,7 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
 </div></div>
 <header class="site"><div class="wrap">
   <a class="brand" href="index.html">
-    <span class="logo-plate"><span class="lp-1">دولة</span><span class="lp-2">التلاوة</span></span>
+    <span class="logo-plate"><img src="img/logo.png" alt="دولة التلاوة" width="100" height="59"></span>
     <span><strong class="brandline">الموقع الرسمي</strong><small>وزارة الأوقاف المصرية · المتحدة للخدمات الإعلامية</small></span>
   </a>
   <nav class="main">
@@ -118,6 +146,7 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
 FOOT = """
 <footer class="site"><div class="wrap">
   <div>
+    <span class="logo-plate foot"><img src="img/logo.png" alt="دولة التلاوة" width="132" height="78"></span>
     <h5>دولة التلاوة</h5>
     <p>الموقع الرسمي لبرنامج «دولة التلاوة» الذي تنتجه وزارة الأوقاف المصرية بالتعاون مع الشركة المتحدة للخدمات الإعلامية، لاكتشاف المواهب القرآنية الشابة وإحياء المدرسة المصرية في الترتيل والتجويد.</p>
   </div>
@@ -432,7 +461,7 @@ SEARCH_JS = """(function(){
 
 # ---------------------------------------------------------------- الكتابة
 def w(path, s):
-    open(path, "w", encoding="utf-8").write(s)
+    open(path, "w", encoding="utf-8").write(s.replace("<!--OGURL-->", path))
 
 w("index.html", build_index())
 w("episodes.html", build_episodes())

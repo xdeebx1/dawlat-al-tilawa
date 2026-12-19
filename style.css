@@ -163,9 +163,10 @@ footer.site .rule{border-top:1px solid rgba(232,211,160,.18);padding:16px 32px;f
 .resline{display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .resline h3{font-family:'Ruqaa';font-size:24px}
 .resline span{font-family:'Kufi';font-size:11px;color:#7B6B4C}
-.logo-plate{width:96px;height:62px;border:0;border-radius:3px;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:inset 0 0 0 1px rgba(200,164,92,.55)}
-.logo-plate .lp-1{font-family:'Ruqaa';font-size:17px;line-height:1;color:#E3C077}
-.logo-plate .lp-2{font-family:'Ruqaa';font-size:17px;line-height:1;color:#E3C077}
+.logo-plate{width:132px;height:78px;border:0;border-radius:5px;background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(200,164,92,.55);flex:0 0 auto;overflow:hidden}
+.logo-plate img{width:100px;height:auto;display:block}
+.logo-plate.foot{width:168px;height:100px;margin-bottom:16px}
+.logo-plate.foot img{width:132px}
 .logo-plate:after{display:none}
 
 .brandline{font-family:'Kufi';font-size:12px;font-weight:700;color:var(--ink);letter-spacing:.02em;display:block}
