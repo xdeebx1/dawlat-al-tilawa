@@ -1,0 +1,552 @@
+[
+ {
+  "n": 1,
+  "name": "محمود كمال الدين محمود",
+  "stage": 6,
+  "best": 274,
+  "best_ep": "21-22",
+  "eps": [
+   "1",
+   "16",
+   "20",
+   "21-22",
+   "23-24",
+   "26",
+   "5",
+   "9"
+  ],
+  "final": true,
+  "gold": false,
+  "photo": true,
+  "src": "s1photos/7336.jpg"
+ },
+ {
+  "n": 2,
+  "name": "علي أحمد عثمان",
+  "stage": 3,
+  "best": 266,
+  "best_ep": 1,
+  "eps": [
+   "1",
+   "11",
+   "5"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "s1photos/7360.jpg"
+ },
+ {
+  "n": 3,
+  "name": "خالد عطية عبد الخالق",
+  "stage": 6,
+  "best": 270,
+  "best_ep": 14,
+  "eps": [
+   "1",
+   "12",
+   "14",
+   "17",
+   "21-22",
+   "5"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "s1photos/7350.jpg"
+ },
+ {
+  "n": 4,
+  "name": "محمد سامي محمد سليمان",
+  "stage": 2,
+  "best": 265,
+  "best_ep": 1,
+  "eps": [
+   "1",
+   "5"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "s1photos/7356.jpg"
+ },
+ {
+  "n": 5,
+  "name": "عمر علي عوض محمد",
+  "stage": 5,
+  "best": 270,
+  "best_ep": 9,
+  "eps": [
+   "1",
+   "13",
+   "17",
+   "25",
+   "27",
+   "5",
+   "9"
+  ],
+  "final": true,
+  "gold": true,
+  "photo": true,
+  "src": "s1photos/7337.jpg"
+ },
+ {
+  "n": 6,
+  "name": "شهاب أحمد حسن",
+  "stage": 1,
+  "best": 258,
+  "best_ep": 1,
+  "eps": [
+   "1",
+   "25"
+  ],
+  "final": false,
+  "gold": true,
+  "photo": true,
+  "src": "s1photos/7345.jpg"
+ },
+ {
+  "n": 7,
+  "name": "محمد أحمد الدالي",
+  "stage": 1,
+  "best": 256,
+  "best_ep": 1,
+  "eps": [
+   "1"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 8,
+  "name": "علي إيهاب علي عطية",
+  "stage": 1,
+  "best": 255,
+  "best_ep": 1,
+  "eps": [
+   "1"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "s1photos/7352.jpg"
+ },
+ {
+  "n": 9,
+  "name": "أحمد محمد علي",
+  "stage": 6,
+  "best": 273,
+  "best_ep": "21-22",
+  "eps": [
+   "12",
+   "15",
+   "19",
+   "2",
+   "21-22",
+   "23-24",
+   "26",
+   "6"
+  ],
+  "final": true,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 10,
+  "name": "محمد أحمد حسن عبد الحليم",
+  "stage": 6,
+  "best": 274,
+  "best_ep": "21-22",
+  "eps": [
+   "13",
+   "17",
+   "2",
+   "21-22",
+   "23-24",
+   "26",
+   "6",
+   "9"
+  ],
+  "final": true,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 11,
+  "name": "محمد أبو العلا عبد الحليم",
+  "stage": 4,
+  "best": 269,
+  "best_ep": 2,
+  "eps": [
+   "12",
+   "13",
+   "2",
+   "6"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 12,
+  "name": "يوسف عبد العزيز عبد السلام",
+  "stage": 2,
+  "best": 267,
+  "best_ep": 2,
+  "eps": [
+   "2",
+   "6"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 13,
+  "name": "محمد سامي محفوظ",
+  "stage": 4,
+  "best": 265,
+  "best_ep": 6,
+  "eps": [
+   "10",
+   "16",
+   "2",
+   "6"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "s1photos/7341.jpg"
+ },
+ {
+  "n": 14,
+  "name": "محمد وفيق حسن",
+  "stage": 5,
+  "best": 272,
+  "best_ep": 20,
+  "eps": [
+   "11",
+   "16",
+   "2",
+   "20",
+   "6"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 15,
+  "name": "عبد الله عبد الموجود السيد",
+  "stage": 4,
+  "best": 269,
+  "best_ep": 10,
+  "eps": [
+   "10",
+   "14",
+   "2",
+   "25",
+   "5"
+  ],
+  "final": false,
+  "gold": true,
+  "photo": true,
+  "src": "s1photos/7357.jpg"
+ },
+ {
+  "n": 16,
+  "name": "محمد سعيد محمد عبد العليم",
+  "stage": 1,
+  "best": 262,
+  "best_ep": 2,
+  "eps": [
+   "2"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "s1photos/7342.jpg"
+ },
+ {
+  "n": 17,
+  "name": "محمد أحمد حسن إسماعيل (القلاجي)",
+  "stage": 6,
+  "best": 275,
+  "best_ep": 18,
+  "eps": [
+   "11",
+   "15",
+   "18",
+   "21-22",
+   "23-24",
+   "25",
+   "26",
+   "27",
+   "3",
+   "7"
+  ],
+  "final": true,
+  "gold": true,
+  "photo": true,
+  "src": "final/s1-07.jpg"
+ },
+ {
+  "n": 18,
+  "name": "محمود السيد عبد الله",
+  "stage": 6,
+  "best": 274,
+  "best_ep": 18,
+  "eps": [
+   "10",
+   "16",
+   "18",
+   "21-22",
+   "23-24",
+   "3",
+   "7"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "final/s1-06.jpg"
+ },
+ {
+  "n": 19,
+  "name": "أشرف سيف صالح (بلال)",
+  "stage": 6,
+  "best": 275,
+  "best_ep": "21-22",
+  "eps": [
+   "12",
+   "15",
+   "20",
+   "21-22",
+   "23-24",
+   "26",
+   "27",
+   "3",
+   "7"
+  ],
+  "final": true,
+  "gold": false,
+  "photo": true,
+  "src": "final/s1-03.jpg"
+ },
+ {
+  "n": 20,
+  "name": "محمد ماهر شفيق الشناوي",
+  "stage": 5,
+  "best": 271,
+  "best_ep": 18,
+  "eps": [
+   "11",
+   "13",
+   "18",
+   "3",
+   "7"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "final/s1-02.jpg"
+ },
+ {
+  "n": 21,
+  "name": "وليد صلاح عطية",
+  "stage": 2,
+  "best": 264,
+  "best_ep": 3,
+  "eps": [
+   "3",
+   "7"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "final/s1-01.jpg"
+ },
+ {
+  "n": 22,
+  "name": "رضا محمد رضا",
+  "stage": 3,
+  "best": 266,
+  "best_ep": 7,
+  "eps": [
+   "3",
+   "7",
+   "9"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "final/s1-05.jpg"
+ },
+ {
+  "n": 23,
+  "name": "أحمد سيد رشاد",
+  "stage": 1,
+  "best": 263,
+  "best_ep": 3,
+  "eps": [
+   "3"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "final/s1-08.jpg"
+ },
+ {
+  "n": 24,
+  "name": "أحمد شفيق أحمد عثمان",
+  "stage": 1,
+  "best": 254,
+  "best_ep": 3,
+  "eps": [
+   "3"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": true,
+  "src": "final/s1-04.jpg"
+ },
+ {
+  "n": 25,
+  "name": "عطية الله رمضان أحمد",
+  "stage": 5,
+  "best": 271,
+  "best_ep": 19,
+  "eps": [
+   "11",
+   "14",
+   "19",
+   "4",
+   "8"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 26,
+  "name": "عمر ناصر أحمد علي",
+  "stage": 3,
+  "best": 263,
+  "best_ep": 4,
+  "eps": [
+   "10",
+   "4",
+   "8"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 27,
+  "name": "محمد كامل محمد",
+  "stage": 6,
+  "best": 275,
+  "best_ep": "23-24",
+  "eps": [
+   "14",
+   "19",
+   "21-22",
+   "23-24",
+   "26",
+   "27",
+   "4",
+   "8",
+   "9"
+  ],
+  "final": true,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 28,
+  "name": "مهنا ربيع عبد المنعم",
+  "stage": 4,
+  "best": 268,
+  "best_ep": 15,
+  "eps": [
+   "10",
+   "15",
+   "4",
+   "8"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 29,
+  "name": "علي محمد مصطفى عبد الرحيم",
+  "stage": 3,
+  "best": 272,
+  "best_ep": 8,
+  "eps": [
+   "12",
+   "25",
+   "4",
+   "8"
+  ],
+  "final": false,
+  "gold": true,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 30,
+  "name": "أحمد جمال عبد الوهاب",
+  "stage": 2,
+  "best": 258,
+  "best_ep": 4,
+  "eps": [
+   "4",
+   "8"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 31,
+  "name": "أبو بكر سيد محمد",
+  "stage": 1,
+  "best": 257,
+  "best_ep": 4,
+  "eps": [
+   "4"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ },
+ {
+  "n": 32,
+  "name": "مصطفى كمال أحمد أبو حامد",
+  "stage": 1,
+  "best": 229,
+  "best_ep": 4,
+  "eps": [
+   "4"
+  ],
+  "final": false,
+  "gold": false,
+  "photo": false,
+  "src": null
+ }
+]

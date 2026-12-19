@@ -107,6 +107,7 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
     <a href="index.html">الرئيسية</a>
     <a href="episodes.html">الحلقات</a>
     <a href="contestants.html">المتسابقون</a>
+    <a href="season-1.html">الموسم الأول</a>
     <a href="tilawat.html">التلاوات</a>
     <a href="about.html">عن البرنامج</a>
   </nav>
@@ -121,7 +122,7 @@ FOOT = """
     <p>الموقع الرسمي لبرنامج «دولة التلاوة» الذي تنتجه وزارة الأوقاف المصرية بالتعاون مع الشركة المتحدة للخدمات الإعلامية، لاكتشاف المواهب القرآنية الشابة وإحياء المدرسة المصرية في الترتيل والتجويد.</p>
   </div>
   <div><h5>الموسم الثاني</h5><ul><li><a href="episodes.html">الحلقات</a></li><li><a href="contestants.html">المتسابقون</a></li><li><a href="tilawat.html">التلاوات</a></li><li><a href="about.html">عن البرنامج</a></li></ul></div>
-  <div><h5>الموسم الأول</h5><ul><li><a href="about.html#s1">عن الموسم الأول</a></li><li><a href="about.html#winners">الفائزون</a></li></ul></div>
+  <div><h5>الموسم الأول</h5><ul><li><a href="season-1.html">متسابقو الموسم الأول</a></li><li><a href="about.html#s1">عن الموسم الأول</a></li><li><a href="about.html#winners">الفائزون</a></li></ul></div>
   <div><h5>المشاهدة</h5><ul>
     <li><a href="https://www.youtube.com/@dawleteltlawa" target="_blank" rel="noopener">قناة البرنامج على يوتيوب</a></li>
     <li><a href="https://www.watchit.com/watch/ar/shows/-دولة-التلاوة/shows-252" target="_blank" rel="noopener">WATCH IT</a></li>
@@ -444,3 +445,73 @@ w("about.html", build_about())
 w("search.html", build_search())
 w("search.js", SEARCH_JS)
 print("pages:", len(EPISODES)+32+len(CLIPS)+6)
+
+# ---------------------------------------------------------------- الموسم الأول
+S1 = json.load(open("s1.json", encoding="utf-8"))
+S1_STAGE = {1:"التصفية التمهيدية", 2:"مرحلة اختيار المواضع", 3:"المرحلة الإلزامية",
+            4:"المواجهات الثنائية", 5:"المراحل قبل النهائية", 6:"الثمانية الكبار"}
+
+def s1_short(name):
+    return name.split("(")[0].strip()
+
+def s1_pic(o, cls="arch"):
+    if o.get("photo"):
+        return f'<div class="{cls}"><div><img src="img/s1/{o["n"]:02d}.jpg" alt="{html.escape(s1_short(o["name"]))}" loading="lazy"></div></div>'
+    return ('<div class="arch"><div style="display:flex;align-items:center;justify-content:center;'
+            'background:linear-gradient(160deg,#0E3B2E,#08251C);color:#C9A227;font-family:Kufi;'
+            'font-size:13px;text-align:center;line-height:1.9;height:100%">الصورة<br>قيد الإضافة</div></div>')
+
+def s1_card(o):
+    tag = S1_STAGE[o["stage"]]
+    sc = f'أعلى درجة {ar(o["best"])}' if o.get("best") else "—"
+    return (f'<a class="pcard" href="s1-contestant-{o["n"]}.html">{s1_pic(o)}'
+            f'<h4>{html.escape(s1_short(o["name"]))}</h4>'
+            f'<div class="gov">{html.escape(tag)}</div><div class="n">{sc}</div></a>')
+
+def build_season1():
+    cards = "".join(s1_card(o) for o in S1)
+    body = f"""{crumb(["الرئيسية","الموسم الأول"])}
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div class="l"><span class="kicker">٢٠٢٥ — ٢٠٢٦</span><h2>متسابقو الموسم الأول</h2></div>
+  <span class="dim" style="font-family:Kufi;font-size:12px">٣٢ متسابقًا · ٢٧ حلقة · ٦ مراحل</span></div>
+  <p class="lede" style="max-width:820px;margin:0 0 26px">انطلق الموسم الأول في ١٤ نوفمبر ٢٠٢٥، وتنافس فيه ٣٢ متسابقًا على ست مراحل حتى الحلقة النهائية في ليلة ٢٧ رمضان. الصفحة تعرض كل متسابق والمرحلة التي وصل إليها وأعلى درجة حصل عليها.</p>
+  <div class="people">{cards}</div>
+  <p class="dim" style="margin-top:26px;font-family:Kufi;font-size:11.5px">الأسماء والدرجات من جدول تصفيات المسابقة المنشور على ويكيبيديا العربية نقلًا عن حلقات البرنامج. الصور من كارت الحلقة الثالثة الذي نشرته الصفحة الرسمية للبرنامج، ومن صور المتسابقين المنشورة على منصة وزارة الأوقاف. الصور غير المتاحة بعد معلَّمة بوضوح.</p>
+</div></section>"""
+    return head("الموسم الأول — دولة التلاوة") + body + FOOT
+
+def build_s1_contestant(o):
+    n = o["n"]
+    name = s1_short(o["name"])
+    chips = [f'<span class="chip2 gold">{html.escape(S1_STAGE[o["stage"]])}</span>']
+    if o.get("best"): chips.append(f'<span class="chip2">أعلى درجة {ar(o["best"])}</span>')
+    if o.get("best_ep"): chips.append(f'<span class="chip2">الحلقة {ar(o["best_ep"])}</span>')
+    if o.get("final"): chips.append('<span class="chip2 ok">بلغ الحلقة النهائية</span>')
+    if o.get("gold"): chips.append('<span class="chip2">حلقة الغصن الذهبي</span>')
+    facts = ""
+    if o.get("best"):
+        facts = (f'<div class="facts"><div><b>{ar(o["best"])}</b><span>أعلى درجة في حلقة</span></div>'
+                 f'<div><b>{ar(o["best_ep"])}</b><span>الحلقة</span></div>'
+                 f'<div><b>{ar(o["stage"])}</b><span>المرحلة</span></div></div>')
+    eps = " · ".join(ar(e) for e in o.get("eps", []))
+    others = "".join(s1_card(S1[i]) for i in [((n+3)%32),((n+8)%32),((n+15)%32),((n+21)%32)])
+    body = f"""{crumb(["الرئيسية","الموسم الأول",name])}
+<section class="sec"><div class="wrap"><div class="profile">
+  <div class="portrait"><span class="no">موسم ٢٠٢٥ — المتسابق {ar(n)}</span>{s1_pic(o,"frame")}</div>
+  <div>
+    <span class="kicker">الموسم الأول · دولة التلاوة</span>
+    <h1>{html.escape(name)}</h1>
+    <div class="chips">{''.join(chips)}</div>
+    {facts}
+    <p style="font-size:16.5px;color:#3E3420">من متسابقي الموسم الأول، ووصل إلى {html.escape(S1_STAGE[o["stage"]])}.{f' الحلقات التي ظهر فيها: {eps}.' if eps else ''}</p>
+    <p style="font-size:13px;color:#6B5B3E">المصدر: جدول تصفيات المسابقة على ويكيبيديا العربية، نقلًا عن حلقات البرنامج.</p>
+  </div>
+</div>
+<div class="sec-head" style="margin-top:44px"><div class="l"><span class="kicker">الموسم الأول</span><h2>متسابقون آخرون</h2></div><a class="more" href="season-1.html">كل المتسابقين</a></div>
+<div class="people">{others}</div>
+</div></section>"""
+    return head(f"{name} — الموسم الأول — دولة التلاوة") + body + FOOT
+
+w("season-1.html", build_season1())
+for o in S1: w(f's1-contestant-{o["n"]}.html', build_s1_contestant(o))
+print("s1 pages:", 33)
