@@ -7,22 +7,27 @@ src = open("build.py", encoding="utf-8").read()
 i = src.find('"إبراهيم الكحلاوي"')
 j = src.rfind("[", 0, i); k = src.find("]", i)
 S2 = ast.literal_eval(src[j:k + 1])
-S1 = [x["name"] for x in json.load(open("s1.json", encoding="utf-8"))]
+S1J = json.load(open("s1.json", encoding="utf-8"))
+S1 = [x["name"] for x in S1J]
 
 AR = "٠١٢٣٤٥٦٧٨٩"
 def ar(n):
     return "".join(AR[int(c)] for c in str(n))
 
-def card(n, name, season):
+def card(n, name, season, photo=True):
     img = f"img/portraits/{n:02d}.jpg" if season == 2 else f"img/s1/{n:02d}.jpg"
+    if photo:
+        arch = f'<span class="arch"><div><img src="{img}" alt="{html.escape(name)}" loading="lazy"></div></span>'
+    else:
+        arch = '<span class="arch nostill"><div class="ph-no">الصورة<br>قيد الإضافة</div></span>'
     return (f'<button class="vcard" data-n="{n}" data-season="{season}" data-name="{html.escape(name)}">'
-            f'<span class="arch"><div><img src="{img}" alt="{html.escape(name)}" loading="lazy"></div></span>'
+            f'{arch}'
             f'<span class="vmeta"><b>{html.escape(name)}</b>'
             f'<i>رقم {ar(n)} في كشف المتسابقين</i></span>'
             f'<span class="vtick">اختيار</span></button>')
 
 cards2 = "".join(card(n, nm, 2) for n, nm in enumerate(S2, 1))
-cards1 = "".join(card(n, nm, 1) for n, nm in enumerate(S1, 1))
+cards1 = "".join(card(n, nm, 1, bool(S1J[n-1].get("photo"))) for n, nm in enumerate(S1, 1))
 
 HEAD = open("_vote_head.html", encoding="utf-8").read()
 BODY = f"""

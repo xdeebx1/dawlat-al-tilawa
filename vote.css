@@ -18,6 +18,8 @@
 .vgrid.hide{display:none}
 .vcard{display:block;background:#fff;border:1px solid var(--line);padding:12px 12px 14px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
 .vcard .arch{display:block}
+.vcard .arch.nostill{display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#14372C,#08251C)}
+.vcard .arch.nostill .ph-no{color:#C9A227;font-family:'Kufi';font-size:11px;line-height:2;text-align:center}
 .vcard .vmeta{display:block;margin-top:12px}
 .vcard .vmeta b{display:block;font-family:'Kufi';font-size:13px;font-weight:700;line-height:1.5}
 .vcard .vmeta i{display:block;font-style:normal;font-family:'Kufi';font-size:10px;color:#A8977A;margin-top:6px}

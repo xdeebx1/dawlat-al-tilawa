@@ -31,7 +31,8 @@
     c.addEventListener('click', function () {
       qa('.vcard').forEach(function (x) { x.classList.remove('sel'); });
       c.classList.add('sel');
-      picked = { n: c.dataset.n, name: c.dataset.name, img: q('img', c).getAttribute('src') };
+      var im = q('img', c);
+      picked = { n: c.dataset.n, name: c.dataset.name, img: im ? im.getAttribute('src') : '' };
       who.textContent = 'اخترت: ' + picked.name;
       go.disabled = false;
     });

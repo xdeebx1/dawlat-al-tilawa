@@ -85,8 +85,16 @@ def num_name(n):
 def clip_slug(vid):
     return "tilawa-" + vid.replace("-","_")
 
+# ---------------------------------------------------------------- الموسم الأول (بيانات)
+S1 = json.load(open("s1.json", encoding="utf-8"))
+S1_STAGE = {1:"التصفية التمهيدية", 2:"مرحلة اختيار المواضع", 3:"المرحلة الإلزامية",
+            4:"المواجهات الثنائية", 5:"المراحل قبل النهائية", 6:"الثمانية الكبار"}
+
+def s1_short(name):
+    return name.split("(")[0].strip()
+
 # ---------------------------------------------------------------- الهيكل
-SITE = "https://xdeebx1.github.io/dawlat-al-tilawa/"
+SITE = "https://dawlat-al-tilawa.vercel.app/"
 OGIMG = SITE + "img/og.png"
 OGALT = "شعار دولة التلاوة — ذهبي على أسود"
 
@@ -120,7 +128,7 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#0A1A38">
-<link rel="preload" as="image" href="img/hero-team-1600.jpg?v=3" media="(min-width:901px)"><link rel="preload" as="image" href="img/hero-team-900.jpg" media="(max-width:900px)"><link rel="preload" as="font" type="font/woff2" href="fonts/Cairo-arabic.woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="theme.css">
+<link rel="preload" as="image" href="img/hero-team-1600.jpg" media="(min-width:901px)"><link rel="preload" as="font" type="font/woff2" href="fonts/Cairo-arabic.woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="theme.css">
 </head><body>
 <input type="checkbox" id="navtog" class="navtog" aria-label="القائمة">
 <header class="site"><div class="wrap">
@@ -172,8 +180,13 @@ def pcard(n):
 
 def ecard(e):
     n, day, date, vid, note = e
-    img = f"img/yt/max-{vid}.jpg" if vid else "img/still-stage.jpg"
-    return f"""<a class="ecard" href="episode-{n}.html"><div class="ph" style="background-image:url('{img}')">{'<div class="play"><i>▶</i></div>' if vid else ''}<span class="num">الحلقة {ar(n)}</span></div><div class="bd"><h4>الحلقة {ar(n)}</h4><div class="m"><span>{day} {date}</span>{'<span>الحلقة كاملة</span>' if vid else ''}</div></div></a>"""
+    if vid:
+        ph = f"""<div class="ph" style="background-image:url('img/yt/max-{vid}.jpg')"><div class="play"><i>▶</i></div><span class="num">الحلقة {ar(n)}</span></div>"""
+        tail = '<span>الحلقة كاملة</span>'
+    else:
+        ph = f"""<div class="ph nostill"><span class="plate"><span class="bignum">{ar(n)}</span></span><span class="num">الحلقة {ar(n)}</span></div>"""
+        tail = ''
+    return f"""<a class="ecard" href="episode-{n}.html">{ph}<div class="bd"><h4>الحلقة {ar(n)}</h4><div class="m"><span>{day} {date}</span>{tail}</div></div></a>"""
 
 def trow(vid, title, n=None, extra=""):
     who = f'<small>{html.escape(num_name(n))}</small>' if n else ""
@@ -195,7 +208,7 @@ def build_index():
   <div class="bg" style="background-image:url('img/hero-team-1600.jpg')"></div><div class="veil"></div>
   <div class="wrap">
     <div class="hi"><img src="img/hero-icon.png" alt="" width="96" height="128"></div>
-    <h2 class="title">دولة التلاوة</h2>
+    <h1 class="title">دولة التلاوة</h1>
     <p class="lede">أهلاً بكم في الموقع الرسمي لمسابقة دولة التلاوة.</p>
     <div class="cta"><a class="btn gold checkbtn" href="episodes.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 12.2l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ابدأ المشاهدة</a></div>
     <div class="stats two"><div><b>٣٢</b><span>متسابقًا في الموسم الثاني</span></div><div><b>١١</b><span>حلقة معروضة حتى الآن</span></div></div>
@@ -233,18 +246,20 @@ def build_index():
   <div class="tlist">{tls}</div>
 </div></section>
 """
-    return head("دولة التلاوة — الموقع الرسمي") + body + FOOT
+    return head("دولة التلاوة — الموقع الرسمي",
+                "الموقع الرسمي لمسابقة دولة التلاوة: الحلقات والتلاوات ومتسابقو الموسمين، من وزارة الأوقاف المصرية والشركة المتحدة للخدمات الإعلامية.") + body + FOOT
 
 # ---------------------------------------------------------------- الحلقات
 def build_episodes():
     cards = "".join(ecard(e) for e in EPISODES[::-1])
     body = f"""{crumb(["الرئيسية","الحلقات"])}
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><div class="l"><span class="kicker">الموسم الثاني</span><h2>الحلقات</h2></div><span class="dim" style="font-family:Kufi;font-size:12px">{ar(11)} حلقة معروضة</span></div>
+  <div class="sec-head"><div class="l"><span class="kicker">الموسم الثاني</span><h1>الحلقات</h1></div><span class="dim" style="font-family:Kufi;font-size:12px">{ar(11)} حلقة معروضة</span></div>
   <div class="eps">{cards}</div>
   <p class="dim" style="margin-top:26px;font-family:Kufi;font-size:12px">تُعرض الحلقة الثانية عشرة السبت ١٩ ديسمبر ٢٠٢٦ في التاسعة مساءً. الحلقات الكاملة متاحة على قناة البرنامج الرسمية على يوتيوب.</p>
 </div></section>"""
-    return head("الحلقات — دولة التلاوة") + body + FOOT
+    return head("الحلقات — دولة التلاوة",
+                "حلقات الموسم الثاني من دولة التلاوة: مواعيد العرض والدرجات والمتأهلون، وصفحة لكل حلقة.") + body + FOOT
 
 def build_episode(n):
     e = EPISODES[n-1]
@@ -262,10 +277,14 @@ def build_episode(n):
         results = ""
 
     related = "".join(trow(v,t,cn,"تلاوة") for v,t,cn in CLIPS[:3])
-    watch = player(vid, f"الحلقة {ar(n)} — دولة التلاوة") if vid else f"""
-    <div class="player2"><div class="k">الحلقة {ar(n)}</div><h2>الحلقة الكاملة على قناة البرنامج</h2>
-    <p style="color:#DCE4F2">الحلقة الكاملة متاحة للمشاهدة على القناة الرسمية لبرنامج دولة التلاوة على يوتيوب.</p>
-    <a class="btn gold" href="https://www.youtube.com/@dawleteltlawa/search?query=%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9" target="_blank" rel="noopener">شاهد الحلقات على يوتيوب</a></div>"""
+    if vid:
+        watch = player(vid, f"الحلقة {ar(n)} — دولة التلاوة")
+        airp = "وتُتاح الحلقة الكاملة على قناة البرنامج الرسمية على يوتيوب."
+    else:
+        watch = f"""
+    <div class="player2"><div class="k">الحلقة {ar(n)}</div><h2>الحلقة الكاملة</h2>
+    <p style="color:#DCE4F2">الحلقة الكاملة لم تُضف إلى الموقع بعد.</p></div>"""
+        airp = "ولم تُضف الحلقة الكاملة إلى الموقع بعد."
 
     body = f"""{crumb(["الرئيسية","الحلقات",f"الحلقة {ar(n)}"])}
 <section class="sec"><div class="wrap">
@@ -275,26 +294,28 @@ def build_episode(n):
       <h1 style="font-family:Ruqaa;font-size:52px;line-height:1.4;padding-top:6px;margin:6px 0 18px">الحلقة {ar(n)}</h1>
       <div class="chips"><span class="chip2 gold">{day} {date}</span><span class="chip2">٩:٠٠ مساءً</span>{'<span class="chip2 ok">الحلقة كاملة</span>' if vid else ''}</div>
       <div class="facts"><div><b>{ar(n)}</b><span>ترتيب الحلقة في الموسم</span></div><div><b>{day}</b><span>يوم العرض</span></div><div><b>٩:٠٠</b><span>مساءً بتوقيت القاهرة</span></div></div>
-      <p style="font-size:16.5px;color:#3E3420">تُعرض الحلقات على قنوات الحياة وCBC والناس ومصر قرآن كريم، وعلى منصة WATCH IT، وتُتاح الحلقة الكاملة على قناة البرنامج الرسمية على يوتيوب.</p>
+      <p style="font-size:16.5px;color:#3E3420">تُعرض الحلقات على قنوات الحياة وCBC والناس ومصر قرآن كريم، وعلى منصة WATCH IT، {airp}</p>
     </div>
     <div>{watch}</div>
   </div>
   {results}
-  <div class="sec-head" style="margin-top:44px"><div class="l"><span class="kicker">من الحلقة</span><h2>تلاوات مختارة</h2></div><a class="more" href="tilawat.html">كل التلاوات</a></div>
+  <div class="sec-head" style="margin-top:44px"><div class="l"><span class="kicker">من قناة البرنامج</span><h2>تلاوات مختارة</h2></div><a class="more" href="tilawat.html">كل التلاوات</a></div>
   <div class="tlist">{related}</div>
 </div></section>"""
-    return head(f"الحلقة {ar(n)} — دولة التلاوة") + body + FOOT
+    return head(f"الحلقة {ar(n)} — دولة التلاوة",
+                f"الحلقة {ar(n)} من الموسم الثاني لدولة التلاوة — {day} {date}، وتلاواتها المختارة.") + body + FOOT
 
 # ---------------------------------------------------------------- المتسابقون
 def build_contestants():
     cards = "".join(pcard(n) for n in range(1,33))
     body = f"""{crumb(["الرئيسية","المتسابقون"])}
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><div class="l"><span class="kicker">الموسم الثاني</span><h2>المتسابقون الـ٣٢</h2></div><span class="dim" style="font-family:Kufi;font-size:12px">بالترتيب الرسمي لكشف الوزارة</span></div>
+  <div class="sec-head"><div class="l"><span class="kicker">الموسم الثاني</span><h1>المتسابقون الـ٣٢</h1></div><span class="dim" style="font-family:Kufi;font-size:12px">بالترتيب الرسمي لكشف الوزارة</span></div>
   <div class="people">{cards}</div>
   <p class="dim" style="margin-top:26px;font-family:Kufi;font-size:11.5px">الصور من الكشف الرسمي للمتسابقين الذي نشرته الصفحة الرسمية للبرنامج.</p>
 </div></section>"""
-    return head("المتسابقون — دولة التلاوة") + body + FOOT
+    return head("المتسابقون — دولة التلاوة",
+                "كشف المتسابقين الـ٣٢ في الموسم الثاني من دولة التلاوة بالترتيب الرسمي، وصفحة لكل متسابق.") + body + FOOT
 
 def build_contestant(n):
     c = CONTESTANTS.get(n, {})
@@ -313,8 +334,9 @@ def build_contestant(n):
     if mine:
         tl = f"""<div class="sec-head" style="margin-top:44px"><div class="l"><span class="kicker">من القناة الرسمية</span><h2>تلاواته</h2></div></div>
         <div class="tlist">{''.join(trow(v,t,None,'تلاوة') for v,t in mine)}</div>"""
+    pcls = " bare" if not facts and not tl else ""
     body = f"""{crumb(["الرئيسية","المتسابقون",name])}
-<section class="sec"><div class="wrap"><div class="profile">
+<section class="sec"><div class="wrap"><div class="profile{pcls}">
   <div class="portrait"><span class="no">رقم {ar(n)} في كشف المتسابقين</span><div class="frame"><div><img src="img/portraits/{n:02d}.jpg" alt="{html.escape(name)}"></div></div></div>
   <div>
     <span class="kicker">الموسم الثاني · دولة التلاوة</span>
@@ -328,18 +350,20 @@ def build_contestant(n):
 <div class="sec-head" style="margin-top:44px"><div class="l"><span class="kicker">الموسم الثاني</span><h2>متسابقون آخرون</h2></div><a class="more" href="contestants.html">كل المتسابقين</a></div>
 <div class="people">{''.join(pcard(x) for x in [((n % 32) + 1), ((n+7) % 32) + 1, ((n+15) % 32) + 1, ((n+23) % 32) + 1])}</div>
 </div></section>"""
-    return head(f"{name} — دولة التلاوة") + body + FOOT
+    return head(f"{name} — دولة التلاوة",
+                f"{name} — المتسابق رقم {ar(n)} في كشف الموسم الثاني لدولة التلاوة.") + body + FOOT
 
 # ---------------------------------------------------------------- التلاوات
 def build_tilawat():
     rows = "".join(trow(v,t,n,"تلاوة") for v,t,n in CLIPS)
     body = f"""{crumb(["الرئيسية","التلاوات"])}
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><div class="l"><span class="kicker">من قناة البرنامج الرسمية</span><h2>التلاوات</h2></div><span class="dim" style="font-family:Kufi;font-size:12px">{ar(len(CLIPS))} تلاوة</span></div>
+  <div class="sec-head"><div class="l"><span class="kicker">من قناة البرنامج الرسمية</span><h1>التلاوات</h1></div><span class="dim" style="font-family:Kufi;font-size:12px">{ar(len(CLIPS))} تلاوة</span></div>
   <div class="tlist">{rows}</div>
   <p class="dim" style="margin-top:26px;font-family:Kufi;font-size:11.5px">كل التلاوات تُشاهد من مشغّل يوتيوب الرسمي للبرنامج، دون إعادة نشر.</p>
 </div></section>"""
-    return head("التلاوات — دولة التلاوة") + body + FOOT
+    return head("التلاوات — دولة التلاوة",
+                "تلاوات من قناة برنامج دولة التلاوة الرسمية على يوتيوب، تُشاهد من مشغّل يوتيوب الرسمي.") + body + FOOT
 
 def build_tilawa(vid, title, n):
     who = f'<a class="chip2 gold" href="contestant-{n}.html">{html.escape(num_name(n))}</a>' if n else ""
@@ -358,7 +382,8 @@ def build_tilawa(vid, title, n):
 <div class="sec-head" style="margin-top:44px"><div class="l"><span class="kicker">المزيد</span><h2>تلاوات أخرى</h2></div><a class="more" href="tilawat.html">كل التلاوات</a></div>
 <div class="tlist">{others}</div>
 </div></section>"""
-    return head(title[:60] + " — دولة التلاوة") + body + FOOT
+    return head(title[:60] + " — دولة التلاوة",
+                (title[:110] + " — تلاوة من قناة برنامج دولة التلاوة الرسمية.")) + body + FOOT
 
 # ---------------------------------------------------------------- عن البرنامج
 def build_about():
@@ -392,7 +417,8 @@ def build_about():
     </div></div>
   </div>
 </div></section>"""
-    return head("عن البرنامج — دولة التلاوة") + body + FOOT
+    return head("عن البرنامج — دولة التلاوة",
+                "عن برنامج دولة التلاوة: جهة الإنتاج والعرض ولجنة التحكيم، وملخص الموسم الأول وفائزيه.") + body + FOOT
 
 # ---------------------------------------------------------------- البحث
 def build_search():
@@ -402,6 +428,11 @@ def build_search():
         items.append(dict(t="متسابق", n=num_name(n), u=f"contestant-{n}.html",
                           d=(c.get("gov") or "الموسم الثاني") + (f" · الحلقة {ar(c['ep'])}" if c.get("ep") else ""),
                           q=" ".join([num_name(n), "متسابق", c.get("gov",""), "الموسم الثاني"])))
+    for o in S1:
+        nm = s1_short(o["name"])
+        items.append(dict(t="متسابق", n=nm, u=f's1-contestant-{o["n"]}.html',
+                          d="الموسم الأول · " + S1_STAGE[o["stage"]],
+                          q=" ".join([nm, o["name"], "متسابق", "الموسم الأول", S1_STAGE[o["stage"]]])))
     for e in EPISODES:
         n,day,date,vid,note = e
         items.append(dict(t="حلقة", n=f"الحلقة {ar(n)}", u=f"episode-{n}.html", d=f"{day} {date}",
@@ -412,7 +443,7 @@ def build_search():
     data = json.dumps(items, ensure_ascii=False)
     body = f"""{crumb(["الرئيسية","البحث"])}
 <section class="sec"><div class="wrap">
-  <span class="kicker">الموسم الثاني</span>
+  <span class="kicker">الموسمان الأول والثاني</span>
   <h1 style="font-family:Ruqaa;font-size:52px;line-height:1.2;margin:12px 0 6px">البحث</h1>
   <p class="dim" style="font-family:Kufi;font-size:12.5px">ابحث في المتسابقين والحلقات والتلاوات.</p>
   <div class="searchbox"><input id="q" type="search" placeholder="اكتب اسم متسابق أو رقم حلقة أو عنوان تلاوة…" autocomplete="off"><span class="go">بحث</span></div>
@@ -427,12 +458,15 @@ def build_search():
 </div></section>
 <script>const IDX={data};</script>
 <script src="search.js"></script>"""
-    return head("البحث — دولة التلاوة") + body + FOOT
+    return head("البحث — دولة التلاوة",
+                "ابحث في متسابقي وحلقات وتلاوات دولة التلاوة في الموسمين الأول والثاني.") + body + FOOT
 
 SEARCH_JS = """(function(){
   var q=document.getElementById('q'),out=document.getElementById('out'),cnt=document.getElementById('cnt'),f='الكل';
   function esc(s){return s.replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
   function norm(s){return (s||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\\u064B-\\u0652]/g,'').toLowerCase()}
+  function fromUrl(){var m=/[?&]q=([^&]*)/.exec(location.search);return m?decodeURIComponent(m[1].replace(/\\+/g,' ')):''}
+  function toUrl(){try{var v=q.value.trim();history.replaceState(null,'',location.pathname+(v?'?q='+encodeURIComponent(v):''))}catch(e){}}
   function run(){
     var t=norm(q.value.trim()), list=IDX.filter(function(i){
       if(f!=='الكل' && i.t!==f) return false;
@@ -440,23 +474,24 @@ SEARCH_JS = """(function(){
       return norm(i.n).indexOf(t)>-1 || norm(i.q).indexOf(t)>-1 || norm(i.d).indexOf(t)>-1;
     });
     cnt.textContent=list.length?list.length+' نتيجة':'لا نتائج';
-    out.innerHTML=list.slice(0,40).map(function(i){
+    out.innerHTML=list.map(function(i){
       return '<a class="rescard" style="grid-template-columns:1fr auto" href="'+i.u+'"><div><h4>'+esc(i.n)+'</h4><p>'+esc(i.d)+'</p></div><span class="kind">'+esc(i.t)+'</span></a>';
     }).join('') || '<p class="dim" style="font-family:Kufi;font-size:12.5px">لم نجد نتائج مطابقة. جرّب اسم متسابق أو رقم حلقة.</p>';
   }
-  q.addEventListener('input',run);
+  q.addEventListener('input',function(){toUrl();run()});
   document.querySelectorAll('#filters .chip2').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('#filters .chip2').forEach(function(x){x.classList.remove('on')});
       b.classList.add('on'); f=b.getAttribute('data-f'); run();
     });
   });
+  var init=fromUrl(); if(init){q.value=init;}
   run();
 })();
 """
 
 # ---------------------------------------------------------------- الكتابة
-V = "5"
+V = "8"
 NAVITEMS = [("index.html","الرئيسية"),("episodes.html","الحلقات"),("contestants.html","المتسابقون"),
             ("season-1.html","الموسم الأول"),("tilawat.html","التلاوات"),("about.html","عن البرنامج")]
 
@@ -499,14 +534,6 @@ w("search.html", build_search())
 w("search.js", SEARCH_JS)
 print("pages:", len(EPISODES)+32+len(CLIPS)+6)
 
-# ---------------------------------------------------------------- الموسم الأول
-S1 = json.load(open("s1.json", encoding="utf-8"))
-S1_STAGE = {1:"التصفية التمهيدية", 2:"مرحلة اختيار المواضع", 3:"المرحلة الإلزامية",
-            4:"المواجهات الثنائية", 5:"المراحل قبل النهائية", 6:"الثمانية الكبار"}
-
-def s1_short(name):
-    return name.split("(")[0].strip()
-
 def s1_pic(o, cls="arch"):
     if o.get("photo"):
         return f'<div class="{cls}"><div><img src="img/s1/{o["n"]:02d}.jpg" alt="{html.escape(s1_short(o["name"]))}" loading="lazy"></div></div>'
@@ -525,13 +552,14 @@ def build_season1():
     cards = "".join(s1_card(o) for o in S1)
     body = f"""{crumb(["الرئيسية","الموسم الأول"])}
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><div class="l"><span class="kicker">٢٠٢٥ — ٢٠٢٦</span><h2>متسابقو الموسم الأول</h2></div>
+  <div class="sec-head"><div class="l"><span class="kicker">٢٠٢٥ — ٢٠٢٦</span><h1>متسابقو الموسم الأول</h1></div>
   <span class="dim" style="font-family:Kufi;font-size:12px">٣٢ متسابقًا · ٢٧ حلقة · ٦ مراحل</span></div>
   <p class="lede" style="max-width:820px;margin:0 0 26px">انطلق الموسم الأول في ١٤ نوفمبر ٢٠٢٥، وتنافس فيه ٣٢ متسابقًا على ست مراحل حتى الحلقة النهائية في ليلة ٢٧ رمضان. الصفحة تعرض كل متسابق والمرحلة التي وصل إليها وأعلى درجة حصل عليها.</p>
   <div class="people">{cards}</div>
   <p class="dim" style="margin-top:26px;font-family:Kufi;font-size:11.5px">الأسماء والدرجات من جدول تصفيات المسابقة المنشور على ويكيبيديا العربية نقلًا عن حلقات البرنامج. الصور من كارت الحلقة الثالثة الذي نشرته الصفحة الرسمية للبرنامج، ومن صور المتسابقين المنشورة على منصة وزارة الأوقاف. الصور غير المتاحة بعد معلَّمة بوضوح.</p>
 </div></section>"""
-    return head("الموسم الأول — دولة التلاوة") + body + FOOT
+    return head("الموسم الأول — دولة التلاوة",
+                "متسابقو الموسم الأول من دولة التلاوة: المرحلة التي وصل إليها كل متسابق وأعلى درجة حصل عليها.") + body + FOOT
 
 def build_s1_contestant(o):
     n = o["n"]
@@ -546,7 +574,7 @@ def build_s1_contestant(o):
         facts = (f'<div class="facts"><div><b>{ar(o["best"])}</b><span>أعلى درجة في حلقة</span></div>'
                  f'<div><b>{ar(o["best_ep"])}</b><span>الحلقة</span></div>'
                  f'<div><b>{ar(o["stage"])}</b><span>المرحلة</span></div></div>')
-    eps = " · ".join(ar(e) for e in o.get("eps", []))
+    eps = " · ".join(ar(e) for e in sorted(o.get("eps", []), key=lambda x: int(str(x).split("-")[0])))
     others = "".join(s1_card(S1[i]) for i in [((n+3)%32),((n+8)%32),((n+15)%32),((n+21)%32)])
     body = f"""{crumb(["الرئيسية","الموسم الأول",name])}
 <section class="sec"><div class="wrap"><div class="profile">
@@ -563,7 +591,8 @@ def build_s1_contestant(o):
 <div class="sec-head" style="margin-top:44px"><div class="l"><span class="kicker">الموسم الأول</span><h2>متسابقون آخرون</h2></div><a class="more" href="season-1.html">كل المتسابقين</a></div>
 <div class="people">{others}</div>
 </div></section>"""
-    return head(f"{name} — الموسم الأول — دولة التلاوة") + body + FOOT
+    return head(f"{name} — الموسم الأول — دولة التلاوة",
+                f"{name} — من متسابقي الموسم الأول لدولة التلاوة: المرحلة وأعلى درجة والحلقات التي ظهر فيها.") + body + FOOT
 
 w("season-1.html", build_season1())
 for o in S1: w(f's1-contestant-{o["n"]}.html', build_s1_contestant(o))

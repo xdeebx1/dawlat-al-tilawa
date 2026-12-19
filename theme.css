@@ -68,7 +68,7 @@ nav.main a.on:after{display:none}
 .sec{background:var(--bg);padding:64px 0}
 .sec:nth-of-type(even){background:linear-gradient(180deg,#0A0A0A,#100D0B)}
 .sec-head{border-bottom:1px solid var(--line);align-items:center}
-.sec-head h2{font-family:'Cairo',sans-serif;font-weight:800;font-size:30px;color:#fff;letter-spacing:-.01em}
+.sec-head h2,.sec-head h1{font-family:'Cairo',sans-serif;font-weight:800;font-size:30px;color:#fff;letter-spacing:-.01em}
 .kicker{color:var(--gold);font-size:11px;letter-spacing:.14em;font-weight:700}
 .dim{color:var(--muted)}
 .more,.open{color:var(--gold);border-bottom:1px solid rgba(214,142,38,.5)}
@@ -169,7 +169,7 @@ nav.main a,footer.site a,.more,.open{transition:all .3s ease}
   .hero .stats div{padding:14px 12px;border-left:0;border-bottom:1px solid var(--line2)}
   .hero .stats b{font-size:26px}
   .sec{padding:42px 0}
-  .sec-head h2{font-size:23px}
+  .sec-head h2,.sec-head h1{font-size:23px}
   .people{grid-template-columns:repeat(2,1fr);gap:12px}
   .pcard{padding:10px 10px 14px;border-radius:13px}
   .pcard h4{font-size:13px}
@@ -397,3 +397,10 @@ header.site nav.main .searchpill{order:3;margin-inline-start:auto;padding:10px 2
   .drawer .searchpill{display:block;margin-top:20px;text-align:center;padding:14px 18px;border-radius:12px;border:1px solid rgba(214,142,38,.45);color:#D68E26;background:rgba(214,142,38,.07);font-size:13.5px}
 }
 body:has(#navtog:checked){overflow:hidden}
+
+/* ---- QA batch: light cards inside .sec + section headings that are now h1 ---- */
+.sec .score b{color:#1A1410}
+.sec .rescard p{color:#6B5B3A}
+.sec .sec-head h1{font-size:30px!important;line-height:1.1!important;padding-top:0!important;letter-spacing:-.01em}
+@media(max-width:860px){.sec .sec-head h1{font-size:24px!important}}
+@media(max-width:760px){.sec .sec-head h1{font-size:23px!important}}
