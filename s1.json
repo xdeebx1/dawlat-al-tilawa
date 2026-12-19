@@ -151,8 +151,8 @@
   ],
   "final": true,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "native/720x900"
  },
  {
   "n": 10,
@@ -400,7 +400,7 @@
   "final": false,
   "gold": false,
   "photo": true,
-  "src": "final/s1-08.jpg"
+  "src": "native/700x875"
  },
  {
   "n": 24,
@@ -431,8 +431,8 @@
   ],
   "final": false,
   "gold": false,
-  "photo": false,
-  "src": null
+  "photo": true,
+  "src": "native/864x1080"
  },
  {
   "n": 26,
