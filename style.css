@@ -126,7 +126,7 @@ footer.site .rule{border-top:1px solid rgba(232,211,160,.18);padding:16px 32px;f
 .portrait .frame>div{border-radius:194px 194px 6px 6px;overflow:hidden;background:var(--ink)}
 .portrait img{width:100%;aspect-ratio:4/4.9;object-fit:cover;object-position:center 8%}
 .portrait .no{position:absolute;top:16px;left:16px;background:rgba(10,26,56,.88);color:var(--gold-l);font-family:'Kufi';font-size:11px;font-weight:600;padding:6px 12px;border-radius:4px;border:1px solid rgba(232,211,160,.4)}
-.profile h1{font-family:'Ruqaa';font-size:58px;line-height:1.15;margin:14px 0 16px}
+.profile h1{font-family:'Ruqaa';font-size:58px;line-height:1.4;padding-top:8px;margin:6px 0 16px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0 24px}
 .facts div{padding:18px 20px;border-left:1px solid var(--line)}
 .facts div:first-child{border-left:0}

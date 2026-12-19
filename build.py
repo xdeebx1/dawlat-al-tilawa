@@ -246,7 +246,7 @@ def build_episode(n):
   <div class="two">
     <div>
       <span class="kicker">الموسم الثاني{(' · ' + note) if note else ''}</span>
-      <h1 style="font-family:Ruqaa;font-size:52px;line-height:1.15;margin:12px 0 18px">الحلقة {ar(n)}</h1>
+      <h1 style="font-family:Ruqaa;font-size:52px;line-height:1.4;padding-top:6px;margin:6px 0 18px">الحلقة {ar(n)}</h1>
       <div class="chips"><span class="chip2 gold">{day} {date}</span><span class="chip2">٩:٠٠ مساءً</span>{'<span class="chip2 ok">الحلقة كاملة</span>' if vid else ''}</div>
       <div class="facts"><div><b>{ar(n)}</b><span>ترتيب الحلقة في الموسم</span></div><div><b>{day}</b><span>يوم العرض</span></div><div><b>٩:٠٠</b><span>مساءً بتوقيت القاهرة</span></div></div>
       <p style="font-size:16.5px;color:#3E3420">تُعرض الحلقات على قنوات الحياة وCBC والناس ومصر قرآن كريم، وعلى منصة WATCH IT، وتُتاح الحلقة الكاملة على قناة البرنامج الرسمية على يوتيوب.</p>
@@ -322,7 +322,7 @@ def build_tilawa(vid, title, n):
 <section class="sec"><div class="wrap"><div class="two">
   <div>
     <span class="kicker">تلاوة · الموسم الثاني</span>
-    <h1 style="font-family:Ruqaa;font-size:44px;line-height:1.25;margin:12px 0 18px">{html.escape(title)}</h1>
+    <h1 style="font-family:Ruqaa;font-size:44px;line-height:1.5;padding-top:8px;margin:6px 0 18px">{html.escape(title)}</h1>
     <div class="chips">{who}<span class="chip2">من قناة البرنامج الرسمية</span></div>
     <p class="dim" style="margin-top:22px;font-family:Kufi;font-size:12px">العنوان كما نشره البرنامج على قناته الرسمية. التشغيل من مشغّل يوتيوب الرسمي.</p>
     <a class="link" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">شاهد على يوتيوب</a>
