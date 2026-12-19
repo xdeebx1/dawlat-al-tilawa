@@ -110,7 +110,7 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
     <a href="tilawat.html">التلاوات</a>
     <a href="about.html">عن البرنامج</a>
   </nav>
-  <a class="searchpill" href="search.html">ابحث في الموقع <b>⌕</b></a>
+  <a class="searchpill" href="search.html">ابحث في الموقع</a>
 </div></header>
 """
 
