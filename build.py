@@ -146,7 +146,7 @@ def pcard(n):
 
 def ecard(e):
     n, day, date, vid, note = e
-    img = f"img/yt/{vid}.jpg" if vid else "img/still-stage.jpg"
+    img = f"img/yt/max-{vid}.jpg" if vid else "img/still-stage.jpg"
     return f"""<a class="ecard" href="episode-{n}.html"><div class="ph" style="background-image:url('{img}')">{'<div class="play"><i>▶</i></div>' if vid else ''}<span class="num">الحلقة {ar(n)}</span></div><div class="bd"><h4>الحلقة {ar(n)}</h4><div class="m"><span>{day} {date}</span>{'<span>الحلقة كاملة</span>' if vid else ''}</div></div></a>"""
 
 def trow(vid, title, n=None, extra=""):
