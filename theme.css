@@ -353,3 +353,47 @@ html{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 
 @media(max-width:900px){.hero .bg{background-image:url('img/hero-team-900.jpg')}}
+
+/* ================= header: side drawer nav (voting-site pattern) ================= */
+.navtog{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.navburger,.navclose,.navscrim,.drawer{display:none}
+
+/* --- desktop: clean horizontal bar, gold active block, thin dividers --- */
+header.site .wrap{display:flex;align-items:center;gap:16px}
+header.site .brand{order:1;margin:0;white-space:nowrap}
+header.site nav.main{order:2;flex:1;display:flex;align-items:center;justify-content:flex-start;gap:0;margin-inline-start:18px}
+header.site nav.main a{padding:10px 20px;font-size:13.5px;font-weight:600;color:#E8E3DA;background:none;box-shadow:none;border-radius:10px;white-space:nowrap}
+header.site nav.main a+a{border-inline-start:1px solid rgba(214,142,38,.18);border-radius:0}
+header.site nav.main a:hover{color:#D68E26;background:rgba(214,142,38,.08)}
+header.site nav.main a.on{background:linear-gradient(180deg,#D68E26 0%,#B7880D 100%);color:#0A0A0A;font-weight:700;border-radius:10px;border-color:transparent;box-shadow:0 6px 18px rgba(214,142,38,.26)}
+header.site nav.main a.on:hover{color:#0A0A0A}
+header.site nav.main a.on+a{border-inline-start-color:transparent}
+header.site nav.main .searchpill{order:3;margin-inline-start:auto;padding:10px 20px;font-size:12.5px}
+
+/* --- tablet + mobile: hamburger left, logo right, drawer from the right --- */
+@media(max-width:1120px){
+  header.site{background:#0A0A0A}
+  header.site .wrap{height:64px;padding:0 16px;gap:8px;flex-direction:row;flex-wrap:nowrap;align-items:center}
+  header.site .brand{order:1;width:auto;margin:0;justify-content:flex-end;gap:8px}
+  header.site .brand .logo-plate img{width:52px}
+  header.site .brand>span:not(.logo-plate){display:none}
+  header.site nav.main{display:none}
+  .navburger{order:2;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-start:auto;color:#fff;background:none;border:0;border-radius:10px;cursor:pointer}
+  .navburger:hover{background:rgba(255,255,255,.08)}
+  .navburger svg{width:24px;height:24px}
+  .navscrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:110}
+  #navtog:checked ~ .navscrim{opacity:1;pointer-events:auto}
+  .drawer{display:flex;position:fixed;top:0;right:0;bottom:0;width:min(84vw,392px);flex-direction:column;background:#0A0A0A;border-left:1px solid rgba(214,142,38,.22);box-shadow:-24px 0 60px rgba(0,0,0,.55);z-index:120;transform:translateX(101%);visibility:hidden;transition:transform .34s cubic-bezier(.4,0,.2,1),visibility 0s linear .34s;padding:10px 16px 22px;overflow-y:auto}
+  #navtog:checked ~ .drawer{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.4,0,.2,1),visibility 0s}
+  .drawtop{display:flex;justify-content:flex-end;padding:4px 0 12px}
+  .navclose{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff;border-radius:10px;cursor:pointer}
+  .navclose:hover{background:rgba(255,255,255,.08)}
+  .navclose svg{width:24px;height:24px}
+  .drawer .navlinks{display:flex;flex-direction:column;align-items:stretch}
+  .drawer .navlinks a{display:block;text-align:right;padding:18px 20px;font-size:16px;font-weight:600;color:#fff;background:none;border-bottom:1px solid rgba(214,142,38,.16);border-radius:0}
+  .drawer .navlinks a:hover{color:#D68E26}
+  .drawer .navlinks a.on{background:linear-gradient(180deg,#D68E26 0%,#B7880D 100%);color:#0A0A0A;font-weight:700;border-radius:10px;border-bottom-color:transparent;box-shadow:0 8px 22px rgba(214,142,38,.28)}
+  .drawer .navlinks a.on:hover{color:#0A0A0A}
+  .drawer .searchpill{display:block;margin-top:20px;text-align:center;padding:14px 18px;border-radius:12px;border:1px solid rgba(214,142,38,.45);color:#D68E26;background:rgba(214,142,38,.07);font-size:13.5px}
+}
+body:has(#navtog:checked){overflow:hidden}

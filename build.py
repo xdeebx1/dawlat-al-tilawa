@@ -122,21 +122,21 @@ def head(title, desc="الموقع الرسمي لبرنامج دولة التل
 <meta name="theme-color" content="#0A1A38">
 <link rel="preload" as="image" href="img/hero-team-1600.jpg?v=3" media="(min-width:901px)"><link rel="preload" as="image" href="img/hero-team-900.jpg" media="(max-width:900px)"><link rel="preload" as="font" type="font/woff2" href="fonts/Cairo-arabic.woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="theme.css">
 </head><body>
+<input type="checkbox" id="navtog" class="navtog" aria-label="القائمة">
 <header class="site"><div class="wrap">
+  <label for="navtog" class="navburger" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></label>
   <a class="brand" href="index.html">
     <span class="logo-plate"><img src="img/logo-dark.png" alt="دولة التلاوة" width="100" height="59"></span>
     <span><strong class="brandline">الموقع الرسمي</strong><small>وزارة الأوقاف المصرية · المتحدة للخدمات الإعلامية</small></span>
   </a>
-  <nav class="main">
-    <a href="index.html">الرئيسية</a>
-    <a href="episodes.html">الحلقات</a>
-    <a href="contestants.html">المتسابقون</a>
-    <a href="season-1.html">الموسم الأول</a>
-    <a href="tilawat.html">التلاوات</a>
-    <a href="about.html">عن البرنامج</a>
-  </nav>
-  <a class="searchpill" href="search.html">ابحث في الموقع</a>
+  <nav class="main">@@NAV@@<a class="searchpill" href="search.html">ابحث في الموقع</a></nav>
 </div></header>
+<label for="navtog" class="navscrim" aria-hidden="true"></label>
+<nav class="drawer" aria-label="قائمة الموقع">
+  <div class="drawtop"><label for="navtog" class="navclose" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></label></div>
+  <div class="navlinks">@@NAV@@</div>
+  <a class="searchpill" href="search.html">ابحث في الموقع</a>
+</nav>
 """
 
 FOOT = """
@@ -456,8 +456,23 @@ SEARCH_JS = """(function(){
 """
 
 # ---------------------------------------------------------------- الكتابة
-V = "3"
+V = "4"
+NAVITEMS = [("index.html","الرئيسية"),("episodes.html","الحلقات"),("contestants.html","المتسابقون"),
+            ("season-1.html","الموسم الأول"),("tilawat.html","التلاوات"),("about.html","عن البرنامج")]
+
+def nav_links(path):
+    if path.startswith("s1-"): cur = "season-1.html"
+    elif path.startswith("contestant-"): cur = "contestants.html"
+    elif path.startswith("episode-"): cur = "episodes.html"
+    else: cur = path
+    out = []
+    for href, label in NAVITEMS:
+        cls = ' class="on" aria-current="page"' if href == cur else ''
+        out.append(f'<a{cls} href="{href}">{label}</a>')
+    return "".join(out)
+
 def finalize(h, path):
+    h = h.replace("@@NAV@@", nav_links(path))
     h = h.replace("<!--OGURL-->", path)
     h = h.replace('<img src="img/logo-dark.png"', '<img fetchpriority="high" src="img/logo-dark.png"')
     h = h.replace('<img src="img/hero-icon.png"', '<img fetchpriority="high" src="img/hero-icon.png"')
